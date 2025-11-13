@@ -1,14 +1,16 @@
 #Реалізувати функцію, що визначає найчастіше слово у тексті.
 import string
 def mostFrequentWord(text):
-    """Визначає найчастіше слово у тексті"""
+    """Визначає найчастіше слово у тексті
+    Аргумент - текст зі словами
+    Повертає найчастіше слово у нижньому регістрі
+    """
     try:
         # Перевірка на порожній текст
         if not text:
             return None
         # Розбиття на слова та приведення до нижнього регістру
-        for punctuation in string.punctuation:
-            text = text.replace(punctuation, ' ')
+        text = ''.join(' ' if char in string.punctuation else char for char in text)
         words = [word.lower() for word in text.split()]
         # Перевірка чи є слова
         if not words:
